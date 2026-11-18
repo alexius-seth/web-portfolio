@@ -62,8 +62,8 @@ const CATEGORIES: Category[] = [
     ],
   },
   {
-    sysId: "CAT_04 // CLIENT",
-    title: "WEB & PWA ARCHITECTURE",
+    sysId: "CAT_04 // WORKFLOW",
+    title: "WEB & DEV WORKFLOW",
     icon: Globe,
     skills: [
       { name: "HTML5 / CSS3", filters: ["WEB & PWA"] },
@@ -72,6 +72,8 @@ const CATEGORIES: Category[] = [
       { name: "Tailwind CSS", filters: ["WEB & PWA"] },
       { name: "Local-First PWA (IndexedDB / Dexie.js)", filters: ["WEB & PWA", "POSTGRESQL"] },
       { name: "QuestPDF Engine", filters: ["DESKTOP / CV", "WEB & PWA"] },
+      { name: "Git & GitHub", filters: ["WEB & PWA"] },
+      { name: "Agile / SDLC", filters: ["WEB & PWA"] },
     ],
   },
 ];
