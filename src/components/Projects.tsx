@@ -1,5 +1,5 @@
-import { ExternalLink, Terminal, Cpu, Database, BookOpen, Clock } from "lucide-react";
-import { TypewriterText } from "./TypewriterText";
+import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 
 function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
@@ -19,206 +19,132 @@ function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
 }
 
 interface Project {
-  sysId: string;
   title: string;
   role?: string;
   tagline: string;
+  image: string;
   githubUrl: string;
   liveUrl?: string;
-  icon: typeof Terminal;
-  highlights: string[];
+  highlight: string;
   techStack: string[];
 }
 
 const PROJECTS: Project[] = [
   {
-    sysId: "SYS_PRJ // 01",
     title: "AI-CAMS",
     role: "Lead Developer",
-    tagline: "AI-Assisted Centralized Assessment Monitoring System",
+    tagline: "AI-assisted assessment monitoring",
+    image: "/projects/ai-cams.webp",
     githubUrl: "https://github.com/alexius-seth/Thesis---AI-CAMS",
-    icon: Cpu,
-    highlights: [
-      "Win32 low-level keyboard lockdown shell preventing unauthorized task switching",
-      "On-device computer vision pipeline using OpenCvSharp4 & Dlib 68-point gaze telemetry",
-      "Multi-language isolated compiler sandbox (GCC, JDK, Python) with EF Core 8 & SQL Server",
-    ],
+    highlight: "Locks down the keyboard and tracks gaze on-device during assessments.",
     techStack: ["C#", ".NET 8", "OpenCvSharp4", "SQL Server"],
   },
   {
-    sysId: "SYS_PRJ // 02",
-    title: "Talaan (PWA)",
-    tagline: "Local-First Double-Entry Ledger & Inventory Management PWA",
+    title: "Talaan",
+    tagline: "Offline-first ledger and inventory PWA",
+    image: "/projects/talaan.webp",
     githubUrl: "https://github.com/alexius-seth/TalaanPH",
-    icon: Database,
-    highlights: [
-      "Offline-first local persistence architecture powered by Dexie.js (IndexedDB)",
-      "Zero-sum double-entry accounting engine storing currency in integer centavos",
-      "Background transactional outbox sync to Neon PostgreSQL with native SIM SMS receipts",
-    ],
+    highlight: "Double-entry accounting that works offline and syncs in the background.",
     techStack: ["PWA", "Dexie.js", "Neon PostgreSQL", "TypeScript"],
   },
   {
-    sysId: "SYS_PRJ // 03",
     title: "CaseKo",
-    tagline: "Supreme Court Case Digest & Legal Research System",
+    tagline: "Supreme Court case digests",
+    image: "/projects/caseko.webp",
     githubUrl: "https://github.com/alexius-seth/case-digest-repo",
     liveUrl: "https://case-digest-repo-pied.vercel.app/",
-    icon: BookOpen,
-    highlights: [
-      "PostgreSQL weighted Full-Text Search (FTS) indexed with GIN",
-      "Next.js App Router streaming architecture with RFC 4180 CSV bulk ingest",
-      "Supabase Row-Level Security (RLS) and custom legal brief print stylesheets",
-    ],
+    highlight: "Weighted full-text search, bulk CSV import, and print-ready briefs.",
     techStack: ["Next.js", "PostgreSQL FTS", "Supabase RLS", "TypeScript"],
   },
   {
-    sysId: "SYS_PRJ // 04",
-    title: "Pomodoro Web App",
-    tagline: "Personalized Productivity & Focus Timer Web Application",
-    githubUrl: "https://github.com/alexius-seth/PomodoroWeb",
-    liveUrl: "https://pomodoro-web-six.vercel.app/",
-    icon: Clock,
-    highlights: [
-      "High-precision timer engine with background tab drift compensation",
-      "Customizable work-to-rest cycle telemetry and task sequence state machine",
-      "Persistent session logging with browser storage, deployed globally on Vercel Edge",
-    ],
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    title: "git-recap",
+    tagline: "Offline CLI for daily commit summaries",
+    image: "/projects/git-recap.webp",
+    githubUrl: "https://github.com/alexius-seth/git-recap",
+    highlight: "Scans local repos and copies a clean Markdown standup to your clipboard.",
+    techStack: ["Python", "Typer", "Rich", "pytest"],
   },
 ];
 
 export function Projects() {
   return (
     <section id="projects" className="py-16 border-b border-obsidian-border space-y-10">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span className="font-mono text-xs uppercase tracking-wider text-slate-muted flex items-center gap-2">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent-emerald" />
-            01 // REPOSITORY_INDEX
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-text font-display uppercase mt-1">
-            Featured Systems Projects
-          </h2>
-        </div>
-        <p className="font-mono text-xs text-slate-muted max-w-sm">
-          <TypewriterText text="Architectural breakdowns of production web systems, desktop runtimes, and local-first ledgers." />
-        </p>
-      </div>
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-text font-display uppercase">
+        Projects
+      </h2>
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {PROJECTS.map((proj) => {
-          const Icon = proj.icon;
-          return (
-            <article
-              key={proj.title}
-              className="group relative overflow-hidden flex flex-col justify-between rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-accent-emerald hover:shadow-glow transition-all duration-300 p-6 space-y-5"
-            >
-              {/* Laser Scanline */}
-              <div className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scanline shadow-[0_0_12px_#10B981]" />
+        {PROJECTS.map((proj) => (
+          <article
+            key={proj.title}
+            className="group relative overflow-hidden flex flex-col justify-between rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-accent-emerald hover:shadow-glow transition-all duration-300 p-6 gap-5"
+          >
+            {/* Laser Scanline */}
+            <div className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scanline shadow-[0_0_12px_#10B981]" />
 
-              {/* Card Header */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span className="text-slate-muted">{proj.sysId}</span>
-                  <div className="flex items-center gap-3">
-                    {proj.liveUrl && (
-                      <a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-slate-muted hover:text-accent-emerald transition-colors"
-                        title="Live Deployment"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>LIVE</span>
-                      </a>
-                    )}
-                    <a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-slate-muted hover:text-slate-text transition-colors"
-                      title="GitHub Repository"
-                    >
-                      <GithubIcon className="w-3.5 h-3.5" />
-                      <span>SRC</span>
-                    </a>
-                  </div>
-                </div>
+            <div className="relative aspect-video -mx-6 -mt-6 border-b border-obsidian-border">
+              <Image
+                src={proj.image}
+                alt={`${proj.title} screenshot`}
+                fill
+                unoptimized // Next's resizing and recompression blurs small UI text
+                className="object-cover object-left-top"
+              />
+            </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="p-2 rounded bg-obsidian border border-obsidian-border text-slate-text group-hover:border-accent-emerald/40 transition-colors">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-slate-text flex items-center gap-2">
-                      {proj.title}
-                      {proj.role && (
-                        <span className="text-[11px] font-mono font-normal px-2 py-0.5 rounded bg-obsidian border border-obsidian-border text-slate-muted lowercase tracking-normal">
-                          {proj.role}
-                        </span>
-                      )}
-                    </h3>
-                    <p className="text-sm text-slate-muted font-mono mt-1">{proj.tagline}</p>
-                  </div>
-                </div>
+            <div className="space-y-3">
+              <h3 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-slate-text flex items-center gap-2">
+                {proj.title}
+                {proj.role && (
+                  <span className="text-[11px] font-mono font-normal px-2 py-0.5 rounded bg-obsidian border border-obsidian-border text-slate-muted normal-case tracking-normal">
+                    {proj.role}
+                  </span>
+                )}
+              </h3>
+              <p className="text-sm text-slate-text font-mono">{proj.tagline}</p>
+              <p className="text-sm text-slate-muted leading-relaxed">{proj.highlight}</p>
+            </div>
+
+            {/* Tech stack & links */}
+            <div className="space-y-3 pt-3 border-t border-obsidian-border/80">
+              <div className="flex flex-wrap gap-2">
+                {proj.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono text-xs px-3 py-1 rounded bg-obsidian border border-obsidian-border text-slate-muted"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
 
-              {/* Highlights List - 3 max */}
-              <div className="space-y-2">
-                <ul className="space-y-2.5 text-sm text-slate-muted leading-relaxed">
-                  {proj.highlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 leading-relaxed">
-                      <span className="text-slate-500 font-mono select-none mt-0.5">▸</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <div className="flex items-center justify-between pt-1">
+                <a
+                  href={proj.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-muted hover:text-slate-text transition-colors"
+                >
+                  <GithubIcon />
+                  <span>View Repository</span>
+                </a>
 
-              {/* 3-4 Primary Tech Stack Badges & Links */}
-              <div className="space-y-3 pt-3 border-t border-obsidian-border/80">
-                <div className="flex flex-wrap gap-2">
-                  {proj.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-xs px-3 py-1 rounded bg-obsidian border border-obsidian-border text-slate-muted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
+                {proj.liveUrl && (
                   <a
-                    href={proj.githubUrl}
+                    href={proj.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-muted hover:text-slate-text transition-colors"
+                    className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-accent-emerald hover:underline"
                   >
-                    <span>View Repository</span>
+                    <span>Launch App</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-
-                  {proj.liveUrl && (
-                    <a
-                      href={proj.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-accent-emerald hover:underline"
-                    >
-                      <span>Launch App</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
+                )}
               </div>
-            </article>
-          );
-        })}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

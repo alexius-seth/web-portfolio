@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Systems Engineer Portfolio",
-  description: "High-performance systems architecture and engineering portfolio.",
+  title: "Alexius Seth | Software Engineer",
+  description: "Alexius Seth builds web apps, desktop software, and the databases behind them.",
 };
 
 export default function RootLayout({

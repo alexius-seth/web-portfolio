@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Copy, Check, ExternalLink, MapPin } from "lucide-react";
+import { Mail, Copy, Check, MapPin } from "lucide-react";
 
 function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -35,19 +35,9 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-16 border-b border-obsidian-border space-y-8">
-      {/* Section Header */}
-      <div className="space-y-2">
-        <span className="font-mono text-xs uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-2">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          03 // CONTACT_HUB
-        </span>
-        <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-tight text-slate-100 font-sans">
-          INITIATE COMMUNICATIONS
-        </h2>
-        <p className="font-mono text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed">
-          Open for software engineering opportunities, web application development, and technical collaboration.
-        </p>
-      </div>
+      <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-slate-text font-display">
+        Contact
+      </h2>
 
       {/* 4-Card Responsive Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -66,7 +56,7 @@ export function Contact() {
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              DIRECT_EMAIL
+              Email
             </span>
             <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300 group-hover:text-emerald-400 transition-colors">
               <Mail className="w-4 h-4" />
@@ -81,13 +71,13 @@ export function Contact() {
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="font-bold">COPIED!</span>
+                  <span className="font-bold">Copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400 transition-colors" />
                   <span className="text-slate-400 group-hover:text-emerald-400 transition-colors">
-                    CLICK TO COPY
+                    Copy
                   </span>
                 </>
               )}
@@ -104,7 +94,7 @@ export function Contact() {
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              GITHUB_PROFILE
+              GitHub
             </span>
             <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300 group-hover:text-emerald-400 transition-colors">
               <GithubIcon className="w-4 h-4" />
@@ -114,10 +104,6 @@ export function Contact() {
           <div className="space-y-1">
             <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold">
               github.com/alexius-seth
-            </div>
-            <div className="flex items-center gap-1 font-mono text-[11px] text-slate-400 group-hover:text-emerald-400 transition-colors pt-1">
-              <span>OPEN REPOSITORY</span>
-              <ExternalLink className="w-3 h-3" />
             </div>
           </div>
         </a>
@@ -131,7 +117,7 @@ export function Contact() {
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              LINKEDIN_NETWORK
+              LinkedIn
             </span>
             <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300 group-hover:text-emerald-400 transition-colors">
               <LinkedinIcon className="w-4 h-4" />
@@ -142,10 +128,6 @@ export function Contact() {
             <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold">
               Alexius Seth Alonzo
             </div>
-            <div className="flex items-center gap-1 font-mono text-[11px] text-slate-400 group-hover:text-emerald-400 transition-colors pt-1">
-              <span>VIEW PROFILE</span>
-              <ExternalLink className="w-3 h-3" />
-            </div>
           </div>
         </a>
 
@@ -153,7 +135,7 @@ export function Contact() {
         <div className="rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col justify-between space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              LOCATION_METRICS
+              Location
             </span>
             <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300">
               <MapPin className="w-4 h-4" />
@@ -162,15 +144,9 @@ export function Contact() {
 
           <div className="space-y-1.5">
             <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold">
-              Pangasinan, Philippines (UTC+8)
+              Pangasinan, Philippines
             </div>
-            <div className="flex items-center gap-2 font-mono text-[11px] text-emerald-400 pt-1">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 shadow-[0_0_8px_#10B981]" />
-              </span>
-              <span className="font-bold tracking-wide">STATUS: AVAILABLE_FOR_WORK</span>
-            </div>
+            <div className="font-mono text-[11px] text-emerald-400 pt-1">Available for work</div>
           </div>
         </div>
       </div>
