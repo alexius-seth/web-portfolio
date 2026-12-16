@@ -54,13 +54,13 @@ export function Hero() {
 
         {/* Right column: Styled Circular Profile Photo */}
         <div className="flex justify-center flex-shrink-0">
-          <div className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 aspect-square rounded-full overflow-hidden border border-slate-800 bg-obsidian-surface hover:border-emerald-500/50 hover:shadow-glow transition-all duration-500 group">
+          <div className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 aspect-square rounded-full overflow-hidden border border-slate-800 bg-obsidian-surface hover:border-emerald-500/50 hover:shadow-glow transition-all duration-500">
             <Image
               src="/profile.jpg"
               alt="Alexius Seth"
               fill
               priority
-              className="object-cover object-[center_80%] grayscale group-hover:grayscale-0 transition-all duration-500"
+              className="object-cover object-[center_80%]"
               sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 320px"
             />
           </div>

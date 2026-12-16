@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 
@@ -23,6 +24,8 @@ interface Project {
   role?: string;
   tagline: string;
   image: string;
+  accent: string;
+  featured?: boolean;
   githubUrl: string;
   liveUrl?: string;
   highlight: string;
@@ -35,14 +38,18 @@ const PROJECTS: Project[] = [
     role: "Lead Developer",
     tagline: "AI-assisted assessment monitoring",
     image: "/projects/ai-cams.webp",
+    accent: "#60A5FA",
+    featured: true,
     githubUrl: "https://github.com/alexius-seth/Thesis---AI-CAMS",
-    highlight: "Locks down the keyboard and tracks gaze on-device during assessments.",
+    highlight: 
+      "I led a 4-person team building this desktop platform. It locks down the keyboard and tracks gaze on-device during assessments.",
     techStack: ["C#", ".NET 8", "OpenCvSharp4", "SQL Server"],
   },
   {
     title: "Talaan",
     tagline: "Offline-first ledger and inventory PWA",
     image: "/projects/talaan.webp",
+    accent: "#34D399",
     githubUrl: "https://github.com/alexius-seth/TalaanPH",
     highlight: "Double-entry accounting that works offline and syncs in the background.",
     techStack: ["PWA", "Dexie.js", "Neon PostgreSQL", "TypeScript"],
@@ -51,6 +58,7 @@ const PROJECTS: Project[] = [
     title: "CaseKo",
     tagline: "Supreme Court case digests",
     image: "/projects/caseko.webp",
+    accent: "#F472B6",
     githubUrl: "https://github.com/alexius-seth/case-digest-repo",
     liveUrl: "https://case-digest-repo-pied.vercel.app/",
     highlight: "Weighted full-text search, bulk CSV import, and print-ready briefs.",
@@ -60,6 +68,7 @@ const PROJECTS: Project[] = [
     title: "git-recap",
     tagline: "Offline CLI for daily commit summaries",
     image: "/projects/git-recap.webp",
+    accent: "#22D3EE",
     githubUrl: "https://github.com/alexius-seth/git-recap",
     highlight: "Scans local repos and copies a clean Markdown standup to your clipboard.",
     techStack: ["Python", "Typer", "Rich", "pytest"],
@@ -74,16 +83,23 @@ export function Projects() {
       </h2>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {PROJECTS.map((proj) => (
           <article
             key={proj.title}
-            className="group relative overflow-hidden flex flex-col justify-between rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-accent-emerald hover:shadow-glow transition-all duration-300 p-6 gap-5"
+            style={{ "--accent": proj.accent } as CSSProperties}
+            className={`group relative overflow-hidden flex flex-col rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-[var(--accent)] transition-colors duration-300 ${
+              proj.featured ? "lg:col-span-full lg:flex-row" : ""
+            }`}
           >
             {/* Laser Scanline */}
-            <div className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scanline shadow-[0_0_12px_#10B981]" />
+            <div className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scanline z-10" />
 
-            <div className="relative aspect-video -mx-6 -mt-6 border-b border-obsidian-border">
+            <div
+              className={`relative aspect-video border-b border-obsidian-border ${
+                proj.featured ? "lg:w-3/5 lg:border-b-0 lg:border-r" : ""
+              }`}
+            >
               <Image
                 src={proj.image}
                 alt={`${proj.title} screenshot`}
@@ -93,54 +109,56 @@ export function Projects() {
               />
             </div>
 
-            <div className="space-y-3">
-              <h3 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-slate-text flex items-center gap-2">
-                {proj.title}
-                {proj.role && (
-                  <span className="text-[11px] font-mono font-normal px-2 py-0.5 rounded bg-obsidian border border-obsidian-border text-slate-muted normal-case tracking-normal">
-                    {proj.role}
-                  </span>
-                )}
-              </h3>
-              <p className="text-sm text-slate-text font-mono">{proj.tagline}</p>
-              <p className="text-sm text-slate-muted leading-relaxed">{proj.highlight}</p>
-            </div>
-
-            {/* Tech stack & links */}
-            <div className="space-y-3 pt-3 border-t border-obsidian-border/80">
-              <div className="flex flex-wrap gap-2">
-                {proj.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono text-xs px-3 py-1 rounded bg-obsidian border border-obsidian-border text-slate-muted"
-                  >
-                    {tech}
-                  </span>
-                ))}
+            <div className="flex-1 flex flex-col justify-between gap-5 p-6">
+              <div className="space-y-3">
+                <h3 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-slate-text flex items-center gap-2">
+                  {proj.title}
+                  {proj.role && (
+                    <span className="text-[11px] font-mono font-normal px-2 py-0.5 rounded bg-obsidian border border-obsidian-border text-slate-muted normal-case tracking-normal">
+                      {proj.role}
+                    </span>
+                  )}
+                </h3>
+                <p className="text-sm text-[var(--accent)] font-mono">{proj.tagline}</p>
+                <p className="text-sm text-slate-muted leading-relaxed">{proj.highlight}</p>
               </div>
 
-              <div className="flex items-center justify-between pt-1">
-                <a
-                  href={proj.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-muted hover:text-slate-text transition-colors"
-                >
-                  <GithubIcon />
-                  <span>View Repository</span>
-                </a>
+              {/* Tech stack & links */}
+              <div className="space-y-3 pt-3 border-t border-obsidian-border/80">
+                <div className="flex flex-wrap gap-2">
+                  {proj.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-xs px-3 py-1 rounded bg-obsidian border border-obsidian-border text-slate-muted"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
 
-                {proj.liveUrl && (
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <a
-                    href={proj.liveUrl}
+                    href={proj.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-accent-emerald hover:underline"
+                    className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-muted hover:text-slate-text transition-colors"
                   >
-                    <span>Launch App</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <GithubIcon />
+                    <span>View Repository</span>
                   </a>
-                )}
+
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[var(--accent)] hover:underline"
+                    >
+                      <span>Launch App</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </article>
