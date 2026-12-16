@@ -16,9 +16,9 @@ export function Hero() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-muted leading-relaxed max-w-2xl">
-            I&apos;m a Computer Science student at the University of Luzon, specializing in backend
-            development and comfortable across the full stack. I build web and desktop apps with
-            TypeScript, C#, and Python, and I&apos;m quick to learn new tools.
+            I&apos;m a Computer Science student specializing in backend development and comfortable
+            across the full stack. I build web and desktop apps with TypeScript, C#, and Python, and
+            I&apos;m quick to learn new tools.
           </p>
 
           {/* Call-to-action buttons */}
