@@ -41,8 +41,8 @@ const PROJECTS: Project[] = [
     accent: "#60A5FA",
     featured: true,
     githubUrl: "https://github.com/alexius-seth/Thesis---AI-CAMS",
-    highlight: 
-      "I led a 4-person team building this desktop platform. It locks down the keyboard and tracks gaze on-device during assessments.",
+    highlight:
+      "I led a 4-person team building this LAN-based proctoring platform. On-device computer vision tracks head pose and gaze, a low-level Win32 keyboard hook locks the kiosk, and a compiler sandbox runs C, Java, and Python submissions with Gemini AI grading.",
     techStack: ["C#", ".NET 8", "OpenCvSharp4", "SQL Server"],
   },
   {
@@ -51,7 +51,8 @@ const PROJECTS: Project[] = [
     image: "/projects/talaan.webp",
     accent: "#34D399",
     githubUrl: "https://github.com/alexius-seth/TalaanPH",
-    highlight: "Double-entry accounting that works offline and syncs in the background.",
+    highlight:
+      "Stores immutable double-entry records in integer centavos. Writes land in IndexedDB through Dexie.js first, then an outbox queue syncs them to Neon PostgreSQL.",
     techStack: ["PWA", "Dexie.js", "Neon PostgreSQL", "TypeScript"],
   },
   {
@@ -61,7 +62,8 @@ const PROJECTS: Project[] = [
     accent: "#F472B6",
     githubUrl: "https://github.com/alexius-seth/case-digest-repo",
     liveUrl: "https://case-digest-repo-pied.vercel.app/",
-    highlight: "Weighted full-text search, bulk CSV import, and print-ready briefs.",
+    highlight:
+      "Weighted PostgreSQL full-text search over tsvector and GIN indexes. Row-Level Security isolates each user's data, with Zod validation and RFC 4180 CSV import and export.",
     techStack: ["Next.js", "PostgreSQL FTS", "Supabase RLS", "TypeScript"],
   },
   {
@@ -70,7 +72,8 @@ const PROJECTS: Project[] = [
     image: "/projects/git-recap.webp",
     accent: "#22D3EE",
     githubUrl: "https://github.com/alexius-seth/git-recap",
-    highlight: "Scans local repos and copies a clean Markdown standup to your clipboard.",
+    highlight:
+      "Scans Git repos across multiple directories and groups commits by date. Strips conventional-commit prefixes, parses branch and diff stats, and exports Markdown.",
     techStack: ["Python", "Typer", "Rich", "pytest"],
   },
 ];
