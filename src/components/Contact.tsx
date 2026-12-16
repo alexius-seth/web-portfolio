@@ -52,7 +52,7 @@ export function Contact() {
               handleCopyEmail();
             }
           }}
-          className="group cursor-pointer rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col justify-between space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
+          className="group cursor-pointer rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
@@ -90,7 +90,7 @@ export function Contact() {
           href="https://github.com/alexius-seth"
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col justify-between space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
+          className="group rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
@@ -113,7 +113,7 @@ export function Contact() {
           href="https://www.linkedin.com/in/alexius-seth-alonzo"
           target="_blank"
           rel="noopener noreferrer"
-          className="group rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col justify-between space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
+          className="group rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
         >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
@@ -132,7 +132,7 @@ export function Contact() {
         </a>
 
         {/* Card 4: Location & Status Metrics */}
-        <div className="rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col justify-between space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300">
+        <div className="rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
               Location
