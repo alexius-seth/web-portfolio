@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
+import { GitRecapDemo } from "./GitRecapDemo";
 import { TypewriterText } from "./TypewriterText";
 
 export function Hero() {
@@ -66,6 +67,8 @@ export function Hero() {
           </div>
         </div>
       </div>
+
+      <GitRecapDemo />
     </section>
   );
 }

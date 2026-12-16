@@ -45,6 +45,7 @@ const config: Config = {
           "sans-serif",
         ],
         sans: [
+          "'Space Grotesk'",
           "-apple-system",
           "BlinkMacSystemFont",
           "'Segoe UI'",

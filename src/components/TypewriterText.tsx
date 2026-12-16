@@ -1,58 +1,34 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 interface TypewriterTextProps {
   text: string;
-  className?: string;
-  cursorClassName?: string;
+  msPerLetter?: number;
 }
 
-export function TypewriterText({
-  text,
-  className = "",
-  cursorClassName = "inline-block w-2 h-3.5 bg-emerald-400 ml-1 align-middle",
-}: TypewriterTextProps) {
-  const letters = Array.from(text);
+export function TypewriterText({ text, msPerLetter = 30 }: TypewriterTextProps) {
+  const [typed, setTyped] = useState(0);
+  const done = typed >= text.length;
 
-  const container = {
-    hidden: { opacity: 1 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.03,
-      },
-    },
-  };
-
-  const child = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { duration: 0.01 },
-    },
-  };
+  useEffect(() => {
+    if (done) return;
+    const id = setTimeout(() => setTyped(typed + 1), msPerLetter);
+    return () => clearTimeout(id);
+  }, [typed, done, msPerLetter]);
 
   return (
-    <span className={className}>
+    <span data-typed={done || undefined}>
+      {text.slice(0, typed)}
       <motion.span
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="inline"
-      >
-        {letters.map((letter, index) => (
-          <motion.span key={index} variants={child} className="inline">
-            {letter}
-          </motion.span>
-        ))}
-      </motion.span>
-      <motion.span
-        className={cursorClassName}
+        className="inline-block w-2 h-3.5 bg-emerald-400 ml-1 align-middle"
         animate={{ opacity: [1, 0, 1] }}
         transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
         aria-hidden="true"
       />
+      {/* Not typed yet: holds its space and stays readable to screen readers */}
+      <span className="opacity-0">{text.slice(typed)}</span>
     </span>
   );
 }
