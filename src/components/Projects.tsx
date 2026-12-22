@@ -1,6 +1,7 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
+import * as motion from "framer-motion/client";
+import { ChapterTitle, Reveal } from "./Motion";
 
 function GithubIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
@@ -24,7 +25,6 @@ interface Project {
   role?: string;
   tagline: string;
   image: string;
-  accent: string;
   featured?: boolean;
   githubUrl: string;
   liveUrl?: string;
@@ -38,7 +38,6 @@ const PROJECTS: Project[] = [
     role: "Lead Developer",
     tagline: "AI-assisted assessment monitoring",
     image: "/projects/ai-cams.webp",
-    accent: "#60A5FA",
     featured: true,
     githubUrl: "https://github.com/alexius-seth/Thesis---AI-CAMS",
     highlight:
@@ -49,7 +48,6 @@ const PROJECTS: Project[] = [
     title: "Talaan",
     tagline: "Offline-first ledger and inventory PWA",
     image: "/projects/talaan.webp",
-    accent: "#34D399",
     githubUrl: "https://github.com/alexius-seth/TalaanPH",
     highlight:
       "Stores immutable double-entry records in integer centavos. Writes land in IndexedDB through Dexie.js first, then an outbox queue syncs them to Neon PostgreSQL.",
@@ -59,7 +57,6 @@ const PROJECTS: Project[] = [
     title: "CaseKo",
     tagline: "Supreme Court case digests",
     image: "/projects/caseko.webp",
-    accent: "#F472B6",
     githubUrl: "https://github.com/alexius-seth/case-digest-repo",
     liveUrl: "https://case-digest-repo-pied.vercel.app/",
     highlight:
@@ -70,7 +67,6 @@ const PROJECTS: Project[] = [
     title: "git-recap",
     tagline: "Offline CLI for daily commit summaries",
     image: "/projects/git-recap.webp",
-    accent: "#22D3EE",
     githubUrl: "https://github.com/alexius-seth/git-recap",
     highlight:
       "Scans Git repos across multiple directories and groups commits by date. Strips conventional-commit prefixes, parses branch and diff stats, and exports Markdown.",
@@ -80,91 +76,98 @@ const PROJECTS: Project[] = [
 
 export function Projects() {
   return (
-    <section id="projects" className="py-16 border-b border-obsidian-border space-y-10">
-      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-text font-display uppercase">
-        Projects
-      </h2>
+    <section id="projects" className="py-20 sm:py-28 border-b border-ink-line space-y-12">
+      <ChapterTitle>Projects</ChapterTitle>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {PROJECTS.map((proj) => (
-          <article
+      {/* Evidence board */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-6 gap-y-10">
+        {PROJECTS.map((proj, i) => (
+          <Reveal
             key={proj.title}
-            style={{ "--accent": proj.accent } as CSSProperties}
-            className={`group relative overflow-hidden flex flex-col rounded-lg bg-obsidian-surface border border-obsidian-border hover:border-[var(--accent)] transition-colors duration-300 ${
-              proj.featured ? "lg:col-span-full lg:flex-row" : ""
-            }`}
+            delay={i * 0.08}
+            className={proj.featured ? "lg:col-span-full" : undefined}
           >
-            {/* Laser Scanline */}
-            <div className="pointer-events-none absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-scanline z-10" />
-
-            <div
-              className={`relative aspect-video border-b border-obsidian-border ${
-                proj.featured ? "lg:w-3/5 lg:border-b-0 lg:border-r" : ""
+            <motion.article
+              whileHover={{ y: -6 }}
+              className={`[--sweep:1.2s] strike corner-marks group relative h-full flex flex-col bg-ink-soft border border-ink-line ${
+                proj.featured ? "lg:flex-row" : ""
               }`}
             >
-              <Image
-                src={proj.image}
-                alt={`${proj.title} screenshot`}
-                fill
-                unoptimized // Next's resizing and recompression blurs small UI text
-                className="object-cover object-left-top"
+              <span aria-hidden="true" className="slash" />
+              {/* Pin */}
+              <span
+                aria-hidden="true"
+                className="absolute z-20 left-1/2 -top-2 -ml-2 h-4 w-4 rotate-45 bg-crimson border-2 border-gold"
               />
-            </div>
 
-            <div className="flex-1 flex flex-col justify-between gap-5 p-6">
-              <div className="space-y-3">
-                <h3 className="text-lg sm:text-xl font-bold font-display uppercase tracking-tight text-slate-text flex items-center gap-2">
-                  {proj.title}
-                  {proj.role && (
-                    <span className="text-[11px] font-mono font-normal px-2 py-0.5 rounded bg-obsidian border border-obsidian-border text-slate-muted normal-case tracking-normal">
-                      {proj.role}
-                    </span>
-                  )}
-                </h3>
-                <p className="text-sm text-[var(--accent)] font-mono">{proj.tagline}</p>
-                <p className="text-sm text-slate-muted leading-relaxed">{proj.highlight}</p>
+              <div
+                className={`relative aspect-video border-b border-ink-line ${
+                  proj.featured ? "lg:w-3/5 lg:border-b-0 lg:border-r" : ""
+                }`}
+              >
+                <Image
+                  src={proj.image}
+                  alt={`${proj.title} screenshot`}
+                  fill
+                  unoptimized // Next's resizing and recompression blurs small UI text
+                  className="object-cover object-left-top sepia-[.3] brightness-90 group-hover:filter-none"
+                />
               </div>
 
-              {/* Tech stack & links */}
-              <div className="space-y-3 pt-3 border-t border-obsidian-border/80">
-                <div className="flex flex-wrap gap-2">
-                  {proj.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-xs px-3 py-1 rounded bg-obsidian border border-obsidian-border text-slate-muted"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+              <div className="flex-1 flex flex-col justify-between gap-6 p-6">
+                <div className="space-y-3">
+                  <h3 className="text-3xl font-display uppercase tracking-[0.05em] text-bone flex flex-wrap items-center gap-3">
+                    {proj.title}
+                    {proj.role && (
+                      <span className="text-[11px] font-mono px-2 py-1.5 leading-none bg-crimson text-bone normal-case tracking-normal">
+                        {proj.role}
+                      </span>
+                    )}
+                  </h3>
+                  <p className="text-sm text-gold font-mono">{proj.tagline}</p>
+                  <p className="text-sm text-ash leading-relaxed">{proj.highlight}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <a
-                    href={proj.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-slate-muted hover:text-slate-text transition-colors"
-                  >
-                    <GithubIcon />
-                    <span>View Repository</span>
-                  </a>
+                {/* Tech stack & links */}
+                <div className="space-y-4 pt-4 border-t border-ink-line">
+                  <div className="flex flex-wrap gap-2">
+                    {proj.techStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-xs px-2.5 py-1 bg-ink border border-crimson/60 text-bone"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
 
-                  {proj.liveUrl && (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <a
-                      href={proj.liveUrl}
+                      href={proj.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-[var(--accent)] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-ash hover:text-bone"
                     >
-                      <span>Launch App</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <GithubIcon />
+                      <span>View Repository</span>
                     </a>
-                  )}
+
+                    {proj.liveUrl && (
+                      <a
+                        href={proj.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-sm font-semibold text-gold hover:underline"
+                      >
+                        <span>Launch App</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </motion.article>
+          </Reveal>
         ))}
       </div>
     </section>

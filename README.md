@@ -1,6 +1,6 @@
 # Alexius Seth — Software Engineer Portfolio
 
-A modern, high-performance developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, styled with a **Neo-Noir Tech Brutalism** design system.
+A modern, high-performance developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, styled with a **Sifu-inspired ink and vermilion** design system.
 
 ---
 
@@ -12,15 +12,15 @@ A modern, high-performance developer portfolio built with **Next.js (App Router)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Fonts**: Space Grotesk & JetBrains Mono
+- **Fonts**: Anton, Space Grotesk & JetBrains Mono
 
 ---
 
 ## 🚀 Key Highlights
 
-- **Neo-Noir Tech Brutalism Theme**: Pitch obsidian background (`#07090E`), dark slate surfaces (`#0F141C`), subtle structural borders (`#1E293B`), and neon emerald indicator accents (`#10B981`).
-- **Hero Section**: Name, title, one-line summary, and a responsive circular profile photo.
-- **Featured Projects Grid**: Short summaries, repository source links, live deployment URLs, and single-pass laser scanline hover effects for:
+- **Sifu-Inspired Theme**: Ink black (`#0C0C0C`) and charcoal (`#161514`), parchment text (`#EFE8DC`), vermilion (`#C82828`) and aged gold (`#C29B48`) accents, film grain, and drifting embers.
+- **Hero Section**: Name, title, one-line summary, and a framed portrait with scroll parallax.
+- **Featured Projects Grid**: Short summaries, repository source links, live deployment URLs, and single-pass diagonal slash hover effects for:
   - **AI-CAMS** (AI-Assisted Assessment Monitoring System)
   - **Talaan** (Local-First Double-Entry Ledger PWA)
   - **CaseKo** (Supreme Court Case Digest & Legal Research System)

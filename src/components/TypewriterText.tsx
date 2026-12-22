@@ -1,30 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
-interface TypewriterTextProps {
-  text: string;
-  msPerLetter?: number;
-}
+const MS_PER_LETTER = 30;
 
-export function TypewriterText({ text, msPerLetter = 30 }: TypewriterTextProps) {
+export function TypewriterText({ text }: { text: string }) {
   const [typed, setTyped] = useState(0);
   const done = typed >= text.length;
 
   useEffect(() => {
     if (done) return;
-    const id = setTimeout(() => setTyped(typed + 1), msPerLetter);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setTyped(text.length);
+    const id = setTimeout(() => setTyped(typed + 1), MS_PER_LETTER);
     return () => clearTimeout(id);
-  }, [typed, done, msPerLetter]);
+  }, [typed, done, text]);
 
   return (
-    <span data-typed={done || undefined}>
+    <span>
       {text.slice(0, typed)}
-      <motion.span
-        className="inline-block w-2 h-3.5 bg-emerald-400 ml-1 align-middle"
-        animate={{ opacity: [1, 0, 1] }}
-        transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+      <span
+        className="inline-block w-2 h-3.5 bg-crimson ml-1 align-middle animate-pulse"
         aria-hidden="true"
       />
       {/* Not typed yet: holds its space and stays readable to screen readers */}

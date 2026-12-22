@@ -2,6 +2,14 @@
 
 import { useState } from "react";
 import { Mail, Copy, Check, MapPin } from "lucide-react";
+import { motion } from "framer-motion";
+import { ChapterTitle, Reveal } from "./Motion";
+
+const CARD =
+  "[--sweep:1.2s] strike corner-marks group relative h-full bg-ink-soft border border-ink-line p-5 flex flex-col space-y-5";
+const LIFT = { y: -4, transition: { duration: 0.5, ease: "easeOut" } } as const;
+const AMULET =
+  "mr-1.5 p-2 rotate-45 bg-ink border border-gold text-gold group-hover:bg-crimson group-hover:text-bone";
 
 function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -34,121 +42,137 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 border-b border-obsidian-border space-y-8">
-      <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight text-slate-text font-display">
-        Contact
-      </h2>
+    <section id="contact" className="py-20 sm:py-28 border-b border-ink-line space-y-12">
+      <ChapterTitle>Contact</ChapterTitle>
 
       {/* 4-Card Responsive Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Direct Email with Copy */}
-        <div
-          onClick={handleCopyEmail}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              handleCopyEmail();
-            }
-          }}
-          className="group cursor-pointer rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
-        >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              Email
-            </span>
-            <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300 group-hover:text-emerald-400 transition-colors">
-              <Mail className="w-4 h-4" />
+        <Reveal delay={0}>
+          <motion.div
+            onClick={handleCopyEmail}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleCopyEmail();
+              }
+            }}
+            whileHover={LIFT}
+            whileTap={{ scale: 0.97 }}
+            className={`${CARD} cursor-pointer`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-ash uppercase tracking-[0.2em]">
+                Email
+              </span>
+              <div className={AMULET}>
+                <Mail className="w-4 h-4 -rotate-45" />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1">
-            <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold break-all">
-              {email}
+            <div className="space-y-1">
+              <div className="font-mono text-xs sm:text-sm text-bone font-semibold break-all">
+                {email}
+              </div>
+              <div className="flex items-center gap-1.5 font-mono text-[11px] text-gold pt-1">
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-gold" />
+                    <span className="font-bold">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-ash group-hover:text-gold" />
+                    <span className="text-ash group-hover:text-gold">
+                      Copy
+                    </span>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 pt-1">
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="font-bold">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-400 transition-colors" />
-                  <span className="text-slate-400 group-hover:text-emerald-400 transition-colors">
-                    Copy
-                  </span>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+            <span aria-hidden="true" className="slash" />
+          </motion.div>
+        </Reveal>
 
         {/* Card 2: GitHub Profile */}
-        <a
-          href="https://github.com/alexius-seth"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
-        >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              GitHub
-            </span>
-            <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300 group-hover:text-emerald-400 transition-colors">
-              <GithubIcon className="w-4 h-4" />
+        <Reveal delay={0.08}>
+          <motion.a
+            href="https://github.com/alexius-seth"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={LIFT}
+            whileTap={{ scale: 0.97 }}
+            className={CARD}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-ash uppercase tracking-[0.2em]">
+                GitHub
+              </span>
+              <div className={AMULET}>
+                <GithubIcon className="w-4 h-4 -rotate-45" />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1">
-            <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold">
-              github.com/alexius-seth
+            <div className="space-y-1">
+              <div className="font-mono text-xs sm:text-sm text-bone font-semibold">
+                github.com/alexius-seth
+              </div>
             </div>
-          </div>
-        </a>
+            <span aria-hidden="true" className="slash" />
+          </motion.a>
+        </Reveal>
 
         {/* Card 3: LinkedIn Network */}
-        <a
-          href="https://www.linkedin.com/in/alexius-seth-alonzo"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300"
-        >
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              LinkedIn
-            </span>
-            <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300 group-hover:text-emerald-400 transition-colors">
-              <LinkedinIcon className="w-4 h-4" />
+        <Reveal delay={0.16}>
+          <motion.a
+            href="https://www.linkedin.com/in/alexius-seth-alonzo"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={LIFT}
+            whileTap={{ scale: 0.97 }}
+            className={CARD}
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-ash uppercase tracking-[0.2em]">
+                LinkedIn
+              </span>
+              <div className={AMULET}>
+                <LinkedinIcon className="w-4 h-4 -rotate-45" />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1">
-            <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold">
-              Alexius Seth Alonzo
+            <div className="space-y-1">
+              <div className="font-mono text-xs sm:text-sm text-bone font-semibold">
+                Alexius Seth Alonzo
+              </div>
             </div>
-          </div>
-        </a>
+            <span aria-hidden="true" className="slash" />
+          </motion.a>
+        </Reveal>
 
         {/* Card 4: Location & Status Metrics */}
-        <div className="rounded-none bg-[#0F141C] border border-slate-800 p-5 flex flex-col space-y-4 hover:border-emerald-500/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.15)] transition-all duration-300">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] text-slate-400 uppercase tracking-wider">
-              Location
-            </span>
-            <div className="p-1.5 rounded bg-black/40 border border-slate-800 text-slate-300">
-              <MapPin className="w-4 h-4" />
+        <Reveal delay={0.24}>
+          <motion.div whileHover={LIFT} className={CARD}>
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs text-ash uppercase tracking-[0.2em]">
+                Location
+              </span>
+              <div className={AMULET}>
+                <MapPin className="w-4 h-4 -rotate-45" />
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <div className="font-mono text-xs sm:text-sm text-slate-100 font-semibold">
-              Pangasinan, Philippines
+            <div className="space-y-1.5">
+              <div className="font-mono text-xs sm:text-sm text-bone font-semibold">
+                Pangasinan, Philippines
+              </div>
+              <div className="font-mono text-[11px] text-gold pt-1">Available for work</div>
             </div>
-            <div className="font-mono text-[11px] text-emerald-400 pt-1">Available for work</div>
-          </div>
-        </div>
+            <span aria-hidden="true" className="slash" />
+          </motion.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,31 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-obsidian: #07090E;
-  --text-slate: #E2E8F0;
-  --accent-emerald: #10B981;
-  --accent-cyan: #06B6D4;
-}
-
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-slate);
+:focus-visible {
+  outline: 2px solid theme("colors.gold");
+  outline-offset: 3px;
 }
 
-@keyframes laserScan {
-  0% {
-    top: -10%;
+/* Film grain over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .94 0 0 0 0 .91 0 0 0 0 .86 1.6 0 0 0 -.3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ragged, slanted brushstroke */
+.brush {
+  clip-path: polygon(0 35%, 6% 8%, 38% 16%, 71% 0, 100% 22%, 94% 58%, 97% 80%, 60% 88%, 31% 100%, 3% 82%);
+}
+
+/* Tapered blade cut */
+.blade {
+  clip-path: polygon(0 100%, 20% 24%, 100% 0, 82% 66%);
+}
+
+/* L-shaped marks on two opposite corners */
+.corner-marks::before,
+.corner-marks::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border: solid theme("colors.gold");
+}
+.corner-marks::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.corner-marks::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Hover impact: border and glow snap, one diagonal highlight crosses once */
+.strike:is(:hover, :focus-visible, :has(:focus-visible)) {
+  @apply border-crimson;
+  box-shadow: 0 0 24px -4px rgb(200 40 40 / 0.55);
+}
+.slash {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.slash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%) skewX(-24deg);
+  background: linear-gradient(90deg, transparent 30%, rgb(200 40 40 / 0.55) 48%, rgb(239 232 220 / 0.7) 51%, transparent 53%);
+}
+/* The transition exists only while hovered, so leaving resets it instead of replaying it */
+.strike:is(:hover, :focus-visible, :has(:focus-visible)) > .slash::before {
+  transform: translateX(110%) skewX(-24deg);
+  transition: transform var(--sweep, 0.5s) cubic-bezier(0.3, 0.5, 0.6, 1);
+}
+
+.ember {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(0, 105vh, 0) rotate(0);
   }
-  100% {
-    top: 110%;
+  20%,
+  70% {
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(8vw, -5vh, 0) rotate(220deg);
+    opacity: 0;
   }
 }
 
-.animate-scanline {
-  animation: laserScan 0.8s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ink-reveal {
+    clip-path: none !important;
+  }
 }

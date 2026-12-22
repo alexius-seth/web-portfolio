@@ -1,22 +1,32 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { GitRecapDemo } from "./GitRecapDemo";
+import { Reveal } from "./Motion";
 import { TypewriterText } from "./TypewriterText";
 
 export function Hero() {
+  const { scrollY } = useScroll();
+  const depth = useReducedMotion() ? 0 : 1;
+  const portraitY = useTransform(scrollY, [0, 700], [0, 40 * depth]);
+  const slashY = useTransform(scrollY, [0, 700], [0, -50 * depth]);
+
   return (
-    <section className="relative pt-10 sm:pt-12 pb-14 sm:pb-16 border-b border-obsidian-border">
-      <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-12">
+    <section className="relative pt-12 sm:pt-20 pb-20 sm:pb-28">
+      <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-16">
         {/* Left column: narrative & CTAs */}
         <div className="w-full lg:flex-1 space-y-6 sm:space-y-7">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-text font-display uppercase">
-            Alexius Seth
-            <span className="block text-xl sm:text-2xl font-semibold text-slate-muted mt-1.5 tracking-normal font-sans normal-case">
-              <TypewriterText text="Software Engineer" />
-            </span>
-          </h1>
+          <Reveal>
+            <h1 className="text-[3.25rem] sm:text-8xl leading-none tracking-[0.03em] text-bone font-display uppercase">
+              Alexius Seth
+              <span className="block text-base sm:text-xl leading-normal text-gold mt-4 tracking-[0.12em] font-mono normal-case">
+                <TypewriterText text="Software Engineer" />
+              </span>
+            </h1>
+          </Reveal>
 
-          <p className="text-base sm:text-lg text-slate-muted leading-relaxed max-w-2xl">
+          <p className="text-base sm:text-lg text-ash leading-relaxed max-w-2xl">
             I&apos;m a Computer Science student specializing in backend development and comfortable
             across the full stack. I build web and desktop apps with TypeScript, C#, and Python, and
             I&apos;m quick to learn new tools.
@@ -24,51 +34,77 @@ export function Hero() {
 
           {/* Call-to-action buttons */}
           <div className="flex flex-col sm:flex-row w-full sm:w-auto gap-3 pt-2">
-            <a
+            <motion.a
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.95 }}
               href="#projects"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-accent-emerald text-obsidian font-mono text-xs sm:text-sm font-bold hover:bg-accent-emerald/90 transition-all shadow-sm shadow-accent-emerald/20 w-full sm:w-auto text-center"
+              className="relative inline-flex items-center justify-center gap-2 px-6 py-3 border font-mono text-xs sm:text-sm w-full sm:w-auto text-center strike bg-crimson border-crimson text-bone font-bold hover:!border-gold"
             >
               <span>Explore Projects</span>
-            </a>
+              <span aria-hidden="true" className="slash" />
+            </motion.a>
 
-            <a
+            <motion.a
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.95 }}
               href="/alexius-seth-resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-obsidian-surface border border-obsidian-border text-slate-text font-mono text-xs sm:text-sm font-medium hover:border-slate-muted transition-all w-full sm:w-auto text-center"
+              className="relative inline-flex items-center justify-center gap-2 px-6 py-3 border font-mono text-xs sm:text-sm w-full sm:w-auto text-center strike bg-ink-soft border-ink-line text-bone font-medium"
             >
               <span>Résumé</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+              <span aria-hidden="true" className="slash" />
+            </motion.a>
 
-            <a
+            <motion.a
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.95 }}
               href="https://github.com/alexius-seth"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-obsidian-surface border border-obsidian-border text-slate-text font-mono text-xs sm:text-sm font-medium hover:border-slate-muted transition-all w-full sm:w-auto text-center"
+              className="relative inline-flex items-center justify-center gap-2 px-6 py-3 border font-mono text-xs sm:text-sm w-full sm:w-auto text-center strike bg-ink-soft border-ink-line text-bone font-medium"
             >
               <span>GitHub Profile</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+              <span aria-hidden="true" className="slash" />
+            </motion.a>
           </div>
         </div>
 
-        {/* Right column: Styled Circular Profile Photo */}
-        <div className="flex justify-center flex-shrink-0">
-          <div className="relative w-48 h-48 sm:w-64 sm:h-64 lg:w-80 lg:h-80 aspect-square rounded-full overflow-hidden border border-slate-800 bg-obsidian-surface hover:border-emerald-500/50 hover:shadow-glow transition-all duration-500">
+        {/* Right column: portrait with a brush slash behind it */}
+        <div className="relative flex-shrink-0 w-52 h-[16.25rem] sm:w-64 sm:h-80 lg:w-80 lg:h-[25rem]">
+          <motion.div aria-hidden="true" style={{ y: slashY }} className="absolute inset-0">
+            <motion.div
+              initial={{ scaleX: 0, rotate: -24 }}
+              animate={{ scaleX: 1, rotate: -24 }}
+              transition={{ type: "spring", stiffness: 420, damping: 32, delay: 0.35 }}
+              className="absolute -inset-x-[30%] top-[34%] origin-left"
+            >
+              <div className="blade h-20 sm:h-28 bg-crimson" />
+              <div className="blade ml-[14%] mt-3 h-2.5 bg-gold" />
+            </motion.div>
+          </motion.div>
+          <motion.div
+            style={{ y: portraitY }}
+            className="relative h-full border-[3px] border-gold bg-ink-soft shadow-[0_0_0_6px_#0C0C0C,0_0_0_8px_#EFE8DC,0_18px_44px_8px_rgb(0_0_0/0.8)]"
+          >
             <Image
               src="/profile.jpg"
               alt="Alexius Seth"
               fill
               priority
-              className="object-cover object-[center_80%]"
-              sizes="(max-width: 640px) 192px, (max-width: 1024px) 256px, 320px"
+              className="object-cover grayscale contrast-125"
+              sizes="(max-width: 640px) 208px, (max-width: 1024px) 256px, 320px"
             />
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      <GitRecapDemo />
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-crimson via-gold/60 to-transparent"
+      />
     </section>
   );
 }
